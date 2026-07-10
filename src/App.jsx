@@ -1,0 +1,46 @@
+import FooterComponent from "./components/FooterComponent"
+import HeaderComponent from "./components/HeaderComponent"
+import { ListEmployeeComponent } from "./components/ListEmployeeComponent"
+import {BrowserRouter, Routes,Route} from 'react-router-dom'
+
+function App() {
+  
+
+  return (
+
+    
+    
+      <div className="app">
+      <BrowserRouter>
+
+        <HeaderComponent />
+      <Routes>
+        {/* // http://localhost:3000 */}
+        <Route path='/' element= {
+            <main className="content">
+              <ListEmployeeComponent />
+            </main>
+        }>
+
+        </Route>
+
+          {/* // http://localhost:3000/employees */}
+          <Route path='/employees' element ={
+            <main className="content">
+              <ListEmployeeComponent />
+            </main>
+          }></Route>
+
+      </Routes>
+       
+
+        <FooterComponent />
+
+      </BrowserRouter>
+        
+      </div>
+          
+  )
+}
+
+export default App
